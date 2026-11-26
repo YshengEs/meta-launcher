@@ -1,0 +1,16 @@
+{
+  "name": "prism-meta-proxy",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Prism Launcher Metadata 镜像 Worker：反代官方 meta 源并把下载地址改写到 BMCLAPI",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node test/local-test.mjs",
+    "test:live": "node test/live-check.mjs"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

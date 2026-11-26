@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "prism-meta-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2025-09-01",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // 上游：默认官方源。想改成自己 fork 的副本就换成下面这行（不自动同步，数据会变旧）：
+    // "UPSTREAM": "https://raw.githubusercontent.com/YshengEs/meta-launcher/master",
+    "UPSTREAM": "https://meta.prismlauncher.org/v1",
+
+    // 是否把下载域名改写成 BMCLAPI（1 开 / 0 关，关掉就是纯反代）
+    "REWRITE": "1",
+
+    // 是否删除索引里的 sha256/sha1（1 开 / 0 关，关掉 Prism 会校验失败）
+    "STRIP_HASHES": "1",
+
+    // 边缘缓存秒数，0 表示每次回源
+    "CACHE_TTL": "3600"
+  }
+}
